@@ -1,0 +1,44 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ supplier.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'supplier-list' %}" class="btn btn-ghost mb-4">&larr; Back to Suppliers</a>
+
+<div class="card bg-base-100 mb-8">
+    <div class="card-body">
+        <h1 class="card-title text-3xl">{{ supplier.name }}</h1>
+        <div class="space-y-2 mt-4">
+            <p><span class="font-semibold">Email:</span> {{ supplier.email }}</p>
+            <p><span class="font-semibold">Phone:</span> {{ supplier.phone }}</p>
+            {% if supplier.address %}
+            <p><span class="font-semibold">Address:</span> {{ supplier.address }}</p>
+            {% endif %}
+        </div>
+        <div class="card-actions justify-end mt-4">
+            <a href="{% url 'supplier-update' supplier.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'supplier-delete' supplier.pk %}" class="btn btn-error">Delete</a>
+        </div>
+    </div>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">Products by this Supplier ({{ supplier.products.count }})</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for p in supplier.products.all %}
+    <div class="card card-compact bg-base-100">
+        {% if p.image %}
+        <figure class="bg-base-200"><img src="{{ p.image.url }}" alt="{{ p.name }}" class="h-40 w-full object-contain" /></figure>
+        {% endif %}
+        <div class="card-body">
+            <h3 class="card-title">{{ p.name }}</h3>
+            <p class="text-lg font-bold">${{ p.price }}</p>
+            <div class="card-actions justify-end">
+                <a href="{% url 'product-detail' p.pk %}" class="btn btn-sm btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-gray-500 col-span-full">No products from this supplier.</p>
+    {% endfor %}
+</div>
+{% endblock %}

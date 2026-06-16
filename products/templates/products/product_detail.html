@@ -1,0 +1,85 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ item.name }} - Details{% endblock %}
+
+{% block content %}
+<a href="{% url 'product-list' %}" class="btn btn-ghost mb-4">&larr; Back to Products</a>
+
+<div class="card lg:card-side bg-base-100 mb-8">
+    {% if item.image %}
+    <figure class="lg:w-1/2 bg-base-200 flex items-center justify-center">
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-full h-80 object-contain" />
+    </figure>
+    {% endif %}
+    <div class="card-body lg:w-1/2">
+        <h2 class="card-title text-3xl">{{ item.name }}</h2>
+        <p class="text-gray-600">{{ item.description }}</p>
+        <div class="divider"></div>
+        <div class="space-y-2">
+            <p><span class="font-semibold">Price:</span> ${{ item.price }}</p>
+            <p><span class="font-semibold">Quantity:</span> {{ item.quantity }}</p>
+            <p>
+                <span class="font-semibold">Available:</span>
+                {% if item.is_available %}
+                <span class="badge badge-success">Yes</span>
+                {% else %}
+                <span class="badge badge-error">No</span>
+                {% endif %}
+            </p>
+            {% if item.category %}
+            <p><span class="font-semibold">Category:</span> <a href="{% url 'category-detail' item.category.pk %}" class="link link-primary">{{ item.category.name }}</a></p>
+            {% endif %}
+            <p><span class="font-semibold">Created:</span> {{ item.created_at }}</p>
+        </div>
+        <div class="card-actions justify-end mt-4">
+            <a href="{% url 'product-update' item.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'product-delete' item.pk %}" class="btn btn-error">Delete</a>
+        </div>
+    </div>
+</div>
+
+{% if item.suppliers.all %}
+<div class="card bg-base-100 mb-8">
+    <div class="card-body">
+        <h3 class="card-title text-xl">Suppliers</h3>
+        <div class="overflow-x-auto">
+            <table class="table">
+                <thead>
+                    <tr><th>Name</th><th>Email</th><th>Phone</th></tr>
+                </thead>
+                <tbody>
+                    {% for s in item.suppliers.all %}
+                    <tr>
+                        <td><a href="{% url 'supplier-detail' s.pk %}" class="link link-primary">{{ s.name }}</a></td>
+                        <td>{{ s.email }}</td>
+                        <td>{{ s.phone }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="card bg-base-100">
+    <div class="card-body">
+        <div class="flex justify-between items-center">
+            <h3 class="card-title text-xl">Reviews ({{ item.reviews.count }})</h3>
+            <a href="{% url 'review-create' %}" class="btn btn-sm btn-outline">+ Add Review</a>
+        </div>
+        {% for r in item.reviews.all %}
+        <div class="border-t border-base-300 py-3">
+            <div class="flex justify-between">
+                <span class="font-semibold">{{ r.author }}</span>
+                <span class="badge badge-accent">{{ r.rating }}/5</span>
+            </div>
+            <p>{{ r.comment }}</p>
+            <p class="text-xs text-gray-500">{{ r.created_at }}</p>
+        </div>
+        {% empty %}
+        <p class="text-gray-500 py-3">No reviews yet.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

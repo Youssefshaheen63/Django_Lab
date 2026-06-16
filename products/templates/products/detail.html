@@ -1,0 +1,33 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ item.name }} - Details{% endblock %}
+
+{% block content %}
+<a href="{% url 'list' %}" class="btn btn-ghost mb-4">&larr; Back to Products</a>
+
+<div class="card lg:card-side bg-base-100">
+    {% if item.image %}
+    <figure class="lg:w-1/2 bg-base-200 flex items-center justify-center">
+        <img src="{{ item.image.url }}" alt="{{ item.name }}" class="w-full h-80 object-contain" />
+    </figure>
+    {% endif %}
+    <div class="card-body lg:w-1/2">
+        <h2 class="card-title text-3xl">{{ item.name }}</h2>
+        <p class="text-gray-600">{{ item.description }}</p>
+        <div class="divider"></div>
+        <div class="space-y-2">
+            <p><span class="font-semibold">Price:</span> ${{ item.price }}</p>
+            <p><span class="font-semibold">Quantity:</span> {{ item.quantity }}</p>
+            <p>
+                <span class="font-semibold">Available:</span>
+                {% if item.is_available %}
+                <span class="badge badge-success">Yes</span>
+                {% else %}
+                <span class="badge badge-error">No</span>
+                {% endif %}
+            </p>
+            <p><span class="font-semibold">Created:</span> {{ item.created_at }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

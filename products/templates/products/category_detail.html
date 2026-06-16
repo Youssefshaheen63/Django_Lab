@@ -1,0 +1,38 @@
+{% extends 'products/base.html' %}
+
+{% block title %}{{ category.name }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'category-list' %}" class="btn btn-ghost mb-4">&larr; Back to Categories</a>
+
+<div class="card bg-base-100 mb-8">
+    <div class="card-body">
+        <h1 class="card-title text-3xl">{{ category.name }}</h1>
+        <p>{{ category.description }}</p>
+        <div class="card-actions justify-end mt-4">
+            <a href="{% url 'category-update' category.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'category-delete' category.pk %}" class="btn btn-error">Delete</a>
+        </div>
+    </div>
+</div>
+
+<h2 class="text-2xl font-bold mb-4">Products in this Category ({{ category.products.count }})</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for p in category.products.all %}
+    <div class="card card-compact bg-base-100">
+        {% if p.image %}
+        <figure class="bg-base-200"><img src="{{ p.image.url }}" alt="{{ p.name }}" class="h-40 w-full object-contain" /></figure>
+        {% endif %}
+        <div class="card-body">
+            <h3 class="card-title">{{ p.name }}</h3>
+            <p class="text-lg font-bold">${{ p.price }}</p>
+            <div class="card-actions justify-end">
+                <a href="{% url 'product-detail' p.pk %}" class="btn btn-sm btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-gray-500 col-span-full">No products in this category.</p>
+    {% endfor %}
+</div>
+{% endblock %}

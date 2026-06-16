@@ -1,0 +1,33 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Reviews{% endblock %}
+
+{% block content %}
+<div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold">Reviews</h1>
+    <a href="{% url 'review-create' %}" class="btn btn-primary">+ Add Review</a>
+</div>
+
+<div class="space-y-4">
+    {% for r in reviews %}
+    <div class="card bg-base-100">
+        <div class="card-body">
+            <div class="flex justify-between items-start">
+                <div>
+                    <h2 class="card-title">{{ r.author }}</h2>
+                    <p class="text-sm">on <a href="{% url 'product-detail' r.product.pk %}" class="link link-primary">{{ r.product.name }}</a></p>
+                </div>
+                <span class="badge badge-accent badge-lg">{{ r.rating }}/5</span>
+            </div>
+            <p>{{ r.comment|truncatewords:30 }}</p>
+            <p class="text-xs text-gray-500">{{ r.created_at }}</p>
+            <div class="card-actions justify-end">
+                <a href="{% url 'review-detail' r.pk %}" class="btn btn-sm btn-primary">View</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p class="text-gray-500 text-center py-12">No reviews yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends 'products/base.html' %}
+
+{% block title %}Review by {{ review.author }}{% endblock %}
+
+{% block content %}
+<a href="{% url 'review-list' %}" class="btn btn-ghost mb-4">&larr; Back to Reviews</a>
+
+<div class="card max-w-2xl mx-auto bg-base-100">
+    <div class="card-body">
+        <div class="flex justify-between items-start">
+            <h1 class="card-title text-2xl">Review by {{ review.author }}</h1>
+            <span class="badge badge-accent badge-lg">{{ review.rating }}/5</span>
+        </div>
+        <p class="text-sm">Product: <a href="{% url 'product-detail' review.product.pk %}" class="link link-primary">{{ review.product.name }}</a></p>
+        <div class="divider"></div>
+        <p>{{ review.comment }}</p>
+        <p class="text-xs text-gray-500 mt-4">Created: {{ review.created_at }}</p>
+        <div class="card-actions justify-end mt-4">
+            <a href="{% url 'review-update' review.pk %}" class="btn btn-warning">Edit</a>
+            <a href="{% url 'review-delete' review.pk %}" class="btn btn-error">Delete</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
